@@ -1,20 +1,31 @@
-let title = document.getElementById("main-title");
-let description = document.getElementById("description");
-let button = document.getElementById("change-btn");
+// Different ways to select elements
+let title = document.querySelector("#main-title");
+let description = document.querySelector("#description");
+let changeBtn = document.querySelector("#change-btn");
+let colorBtn = document.querySelector("#color-btn");
+let cards = document.querySelectorAll(".card");
 
-// Reading content
-console.log(title.textContent);
+// Change title on page load
+title.textContent = "DOM Selection Methods!";
 
-// Changing content
-title.textContent = "DOM Manipulation Works!";
-description.textContent = "JavaScript just changed this text!";
+// Log how many cards we found
+console.log("Number of cards:", cards.length);
 
-// Changing styles
-title.style.color = "blue";
+// Loop through all cards and change their text
+cards.forEach(function(card, index) {
+    card.textContent = `This is card number ${index + 1}`;
+});
 
-// Adding a click event
-button.addEventListener("click", function() {
-    title.textContent = "You clicked the button!";
-    title.style.color = "red";
-    description.textContent = "Events are working perfectly!";
+// Click event for change button
+changeBtn.addEventListener("click", function() {
+    title.textContent = "Button 1 was clicked!";
+    description.textContent = "querySelectorAll found all cards at once!";
+});
+
+// Click event for color button
+colorBtn.addEventListener("click", function() {
+    cards.forEach(function(card) {
+        card.style.backgroundColor = "#4CAF50";
+        card.style.color = "white";
+    });
 });
