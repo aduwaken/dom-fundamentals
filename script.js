@@ -1,31 +1,47 @@
-// Different ways to select elements
-let title = document.querySelector("#main-title");
-let description = document.querySelector("#description");
-let changeBtn = document.querySelector("#change-btn");
-let colorBtn = document.querySelector("#color-btn");
-let cards = document.querySelectorAll(".card");
+let addBtn = document.querySelector("#add-btn");
+let taskInput = document.querySelector("#task-input");
+let taskList = document.querySelector("#task-list");
 
-// Change title on page load
-title.textContent = "DOM Selection Methods!";
+addBtn.addEventListener("click", function() {
+    // Get the value typed in the input
+    let taskText = taskInput.value;
 
-// Log how many cards we found
-console.log("Number of cards:", cards.length);
+    // Don't add empty tasks
+    if (taskText === "") {
+        alert("Please enter a task!");
+        return;
+    }
 
-// Loop through all cards and change their text
-cards.forEach(function(card, index) {
-    card.textContent = `This is card number ${index + 1}`;
-});
+    // Create a new list item
+    let li = document.createElement("li");
+    li.className = "task-item";
 
-// Click event for change button
-changeBtn.addEventListener("click", function() {
-    title.textContent = "Button 1 was clicked!";
-    description.textContent = "querySelectorAll found all cards at once!";
-});
+    // Create a span for the task text
+    let span = document.createElement("span");
+    span.textContent = taskText;
 
-// Click event for color button
-colorBtn.addEventListener("click", function() {
-    cards.forEach(function(card) {
-        card.style.backgroundColor = "#4CAF50";
-        card.style.color = "white";
+    // Mark as complete when clicking the text
+    span.addEventListener("click", function() {
+        span.classList.toggle("completed");
     });
+
+    // Create a delete button
+    let deleteBtn = document.createElement("button");
+    deleteBtn.textContent = "Delete";
+    deleteBtn.className = "delete-btn";
+
+    // Delete the task when clicking delete
+    deleteBtn.addEventListener("click", function() {
+        li.remove();
+    });
+
+    // Put the span and button inside the list item
+    li.appendChild(span);
+    li.appendChild(deleteBtn);
+
+    // Put the list item inside the task list
+    taskList.appendChild(li);
+
+    // Clear the input field
+    taskInput.value = "";
 });
