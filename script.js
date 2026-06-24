@@ -45,3 +45,9 @@ addBtn.addEventListener("click", function() {
     // Clear the input field
     taskInput.value = "";
 });
+
+taskInput.addEventListener("keypress", function(event) {
+    if (event.key === "Enter") {
+        addBtn.click();
+    }
+});
